@@ -10,6 +10,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    # Sharing DB with sibling Django project (vstuplans)
+    networks:
+      default: {}
+      pg_vstuplans:
+        aliases: [pg-shared]
+    # END of Sharing block.
 
   redis:
     image: redis:7-alpine
@@ -96,3 +102,10 @@ volumes:
   static_volume:
   media_volume:
   data_volume:
+
+
+# Sharing DB with sibling Django project (vstuplans)
+networks:
+  pg_vstuplans:
+    external: true
+# END of Sharing block.
