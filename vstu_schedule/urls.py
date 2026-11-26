@@ -22,22 +22,28 @@ from django.urls import include
 from django.views.generic import RedirectView
 from dmr.routing import path
 
-from vstu_schedule.pwa import pwa_static_file
+from vstu_schedule.pwa import pwa_origin_association, pwa_static_file
 
 urlpatterns = [
-    path("", RedirectView.as_view(pattern_name="schedule:index", permanent=True)),
+    path("", include(("apps.client.urls", "client"), namespace="schedule")),
+    path(".well-known/web-app-origin-association", pwa_origin_association),
     path("manifest.en.webmanifest", pwa_static_file, {"filename": "manifest.en.webmanifest"}),
     path("manifest.ru.webmanifest", pwa_static_file, {"filename": "manifest.ru.webmanifest"}),
     path("sw.js", pwa_static_file, {"filename": "sw.js"}),
     path("i18n/", include("django.conf.urls.i18n")),
     path("admin/", admin.site.urls),
     path("api/", include(("apps.api.urls", "api"), namespace="api")),
-    path("schedule/", include(("apps.client.urls", "client"), namespace="schedule")),
+    path(
+        "schedule",
+        RedirectView.as_view(pattern_name="schedule:index", permanent=True, query_string=True),
+    ),
+    path(
+        "schedule/",
+        RedirectView.as_view(pattern_name="schedule:index", permanent=True, query_string=True),
+    ),
     path("timetable/", RedirectView.as_view(pattern_name="schedule:index", permanent=False)),
     path("visualization/", RedirectView.as_view(pattern_name="schedule:index", permanent=False)),
     path("panel/", include("apps.panel.urls")),
-    # Освободить корень проекта для включения остальных подсистем.
-    # path('', include('apps.client.urls')),
 ]
 
 if settings.DEBUG:

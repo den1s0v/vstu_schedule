@@ -1,10 +1,8 @@
-import json
-
 import pytest
 from django.conf import settings
 from django.template.loader import render_to_string
 from django.templatetags.static import static
-from django.test import override_settings
+from django.test import Client, override_settings
 from django.urls import reverse
 
 from apps.client.services import client_helpers
@@ -13,8 +11,18 @@ from apps.client.views import lesson_kind_class
 from apps.common.models import Event
 
 
+@pytest.mark.parametrize("url", ["/schedule", "/schedule/"])
+@pytest.mark.parametrize("query", ["", "?date=today&group=TEST-101&group=TEST-102"])
+def test_old_schedule_url_redirects_permanently(client: Client, url: str, query: str) -> None:
+    response = client.get(f"{url}{query}")
+
+    assert response.status_code == 301
+    assert response["Location"] == f"/{query}"
+
+
 @pytest.mark.django_db
 def test_schedule_page_renders(client):
+    assert reverse("schedule:index") == "/"
     response = client.get(reverse("schedule:index"))
 
     assert response.status_code == 200
@@ -91,15 +99,52 @@ def test_pwa_manifest_endpoint(client, url, name, short_name):
 
     assert response.status_code == 200
     assert response["Content-Type"].startswith("application/manifest+json")
-    manifest = json.loads(_streaming_text(response))
+    manifest = response.json()
     assert manifest["name"] == name
     assert manifest["short_name"] == short_name
-    assert manifest["start_url"] == "/schedule/"
-    assert manifest["scope"] == "/schedule/"
+    assert manifest["start_url"] == "/"
+    assert manifest["scope"] == "/"
     assert manifest["theme_color"] == "#0876cf"
     assert manifest["background_color"] == "#f5f7fa"
     assert {icon["sizes"] for icon in manifest["icons"]} == {"192x192", "512x512"}
     assert all(icon["purpose"] == "any maskable" for icon in manifest["icons"])
+
+
+@override_settings(ALLOWED_HOSTS=["*"])
+@pytest.mark.parametrize("language", ["ru", "en"])
+@pytest.mark.parametrize("host", ["umu.vstu.ru", "schedule.vstu.ru", "localhost"])
+def test_pwa_migration_manifest(client: Client, host: str, language: str) -> None:
+    response = client.get(f"/manifest.{language}.webmanifest", HTTP_HOST=host)
+
+    assert response.status_code == 200
+    manifest = response.json()
+    assert manifest["start_url"] == "/"
+    assert manifest["scope"] == "/"
+    if host == "umu.vstu.ru":
+        assert manifest["id"] == "/schedule/"
+        assert manifest["migrate_to"] == {
+            "id": "https://schedule.vstu.ru/",
+            "install_url": "https://schedule.vstu.ru/",
+        }
+        assert "migrate_from" not in manifest
+    elif host == "schedule.vstu.ru":
+        assert manifest["id"] == "/"
+        assert manifest["migrate_from"] == [{"id": "https://umu.vstu.ru/schedule/"}]
+        assert "migrate_to" not in manifest
+    else:
+        assert manifest["id"] == "/"
+        assert "migrate_from" not in manifest
+        assert "migrate_to" not in manifest
+
+
+@override_settings(ALLOWED_HOSTS=["*"])
+@pytest.mark.parametrize("host", ["umu.vstu.ru", "schedule.vstu.ru", "localhost"])
+def test_pwa_migration_authorization(client: Client, host: str) -> None:
+    response = client.get("/.well-known/web-app-origin-association", HTTP_HOST=host)
+
+    assert response.status_code == 200
+    expected = {"https://schedule.vstu.ru/": {"allow_migration": True}}
+    assert response.json() == (expected if host == "umu.vstu.ru" else {})
 
 
 def test_pwa_service_worker_endpoint(client):

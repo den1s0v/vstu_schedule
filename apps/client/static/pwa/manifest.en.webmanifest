@@ -1,8 +1,9 @@
 {
   "name": "VSTU Class Schedule",
   "short_name": "Schedule",
-  "start_url": "/schedule/",
-  "scope": "/schedule/",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "theme_color": "#0876cf",
   "background_color": "#f5f7fa",
