@@ -1,6 +1,20 @@
-# Для случая nginx на хост-машине
+# Для Linux-хоста с systemd и Nginx на хосте
 services:
+  db:
+    logging:
+      driver: journald
+      options:
+        tag: "${COMPOSE_PROJECT_NAME}-db"
+  redis:
+    logging:
+      driver: journald
+      options:
+        tag: "${COMPOSE_PROJECT_NAME}-redis"
   web:
+    logging:
+      driver: journald
+      options:
+        tag: "${COMPOSE_PROJECT_NAME}-web"
     ports:
       - "127.0.0.1:${WEB_PORT:-8000}:8000"
     restart: unless-stopped
@@ -15,3 +29,13 @@ services:
         target: /app/media
         bind:
           create_host_path: true
+  worker:
+    logging:
+      driver: journald
+      options:
+        tag: "${COMPOSE_PROJECT_NAME}-worker"
+  beat:
+    logging:
+      driver: journald
+      options:
+        tag: "${COMPOSE_PROJECT_NAME}-beat"
