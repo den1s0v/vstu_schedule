@@ -1,0 +1,516 @@
+{
+  "reference": {
+    "teacher": [
+      {
+        "code": "000005322",
+        "name": "Поляков Владимир Сергеевич"
+      },
+      {
+        "code": "000005323",
+        "name": "Поляков Сергей Владимирович"
+      },
+      {
+        "code": "000005328",
+        "name": "Приходькова Инна Владимировна"
+      },
+      {
+        "code": "000005362",
+        "name": "Смирнов Евгений Анатольевич"
+      },
+      {
+        "code": "000005366",
+        "name": "Соловьева Ольга Юрьевна"
+      },
+      {
+        "code": "000005537",
+        "name": "Белов Андрей Анатольевич"
+      },
+      {
+        "code": "000008859",
+        "name": "Лихачёва Татьяна Сергеевна"
+      },
+      {
+        "code": "000008929",
+        "name": "Поляков Виктор Николаевич"
+      },
+      {
+        "code": "000008930",
+        "name": "Поляков Игорь Вячеславович"
+      },
+      {
+        "code": "000008986",
+        "name": "Стрепетова Надежда Владимировна"
+      },
+      {
+        "code": "000009280",
+        "name": "Поляков Владимир Геннадьевич"
+      },
+      {
+        "code": "000035081",
+        "name": "Белов Артем Алексеевич"
+      },
+      {
+        "code": "000058698",
+        "name": "Нестеров Павел Юрьевич"
+      },
+      {
+        "code": "000072118",
+        "name": "Абраменко Сергей Александрович"
+      }
+    ],
+    "subject": [
+      {
+        "code": "000000016",
+        "name": "Иностранный язык",
+        "short_names": [
+          "ИЯ"
+        ]
+      },
+      {
+        "code": "000000030",
+        "name": "Математический анализ",
+        "short_names": [
+          "МА"
+        ]
+      },
+      {
+        "code": "000000046",
+        "name": "Безопасность жизнедеятельности",
+        "short_names": [
+          "БЖ"
+        ]
+      },
+      {
+        "code": "000000135",
+        "name": "Экология",
+        "short_names": [
+          "Э"
+        ]
+      },
+      {
+        "code": "000000145",
+        "name": "Основы патентоведения",
+        "short_names": [
+          "ОП"
+        ]
+      },
+      {
+        "code": "000000196",
+        "name": "Основы программирования",
+        "short_names": [
+          "ОП"
+        ]
+      },
+      {
+        "code": "000000220",
+        "name": "Объектно-ориентированное программирование",
+        "short_names": [
+          "ОП"
+        ]
+      },
+      {
+        "code": "000000827",
+        "name": "Экология автомобильного транспорта",
+        "short_names": [
+          "ЭАТ"
+        ]
+      },
+      {
+        "code": "000001160",
+        "name": "Программирование",
+        "short_names": [
+          "П"
+        ]
+      },
+      {
+        "code": "000001711",
+        "name": "Информатика и программирование",
+        "short_names": [
+          "ИИП"
+        ]
+      },
+      {
+        "code": "000005785",
+        "name": "Организация проектирования",
+        "short_names": [
+          "ОП"
+        ]
+      },
+      {
+        "code": "000006738",
+        "name": "Экономика устойчивого развития",
+        "short_names": [
+          "ЭУР"
+        ]
+      },
+      {
+        "code": "8392",
+        "name": "Аппаратное обеспечение технологий расширенной реальности",
+        "short_names": [
+          "АОТРР"
+        ]
+      },
+      {
+        "code": "8398",
+        "name": "Машинное обучение и искусственные нейронные сети",
+        "short_names": [
+          "МОИИНС"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "teacher-smirnov",
+      "entity_type": "teacher",
+      "input": "Смирнов Е.А.",
+      "expected": {
+        "normalized": "Смирнов Е.А.",
+        "status": "matched",
+        "reference_codes": [
+          "000005362"
+        ]
+      }
+    },
+    {
+      "id": "teacher-smirnov-title",
+      "entity_type": "teacher",
+      "input": "доц. Смирнов Е.А.",
+      "expected": {
+        "normalized": "Смирнов Е.А.",
+        "status": "matched",
+        "reference_codes": [
+          "000005362"
+        ]
+      }
+    },
+    {
+      "id": "teacher-strepetova",
+      "entity_type": "teacher",
+      "input": "Стрепетова Н.В.",
+      "expected": {
+        "normalized": "Стрепетова Н.В.",
+        "status": "matched",
+        "reference_codes": [
+          "000008986"
+        ]
+      }
+    },
+    {
+      "id": "teacher-soloveva-title",
+      "entity_type": "teacher",
+      "input": "ст.пр. Соловьева О.Ю.",
+      "expected": {
+        "normalized": "Соловьева О.Ю.",
+        "status": "matched",
+        "reference_codes": [
+          "000005366"
+        ]
+      }
+    },
+    {
+      "id": "teacher-prikhodkova-title-glued",
+      "entity_type": "teacher",
+      "input": "ст.преп.Приходькова И.В.",
+      "expected": {
+        "normalized": "Приходькова И.В.",
+        "status": "matched",
+        "reference_codes": [
+          "000005328"
+        ]
+      }
+    },
+    {
+      "id": "teacher-prikhodkova",
+      "entity_type": "teacher",
+      "input": "Приходькова И.В.",
+      "expected": {
+        "normalized": "Приходькова И.В.",
+        "status": "matched",
+        "reference_codes": [
+          "000005328"
+        ]
+      }
+    },
+    {
+      "id": "teacher-likhacheva-yo",
+      "entity_type": "teacher",
+      "input": "Лихачева Т.С.",
+      "expected": {
+        "normalized": "Лихачева Т.С.",
+        "status": "matched",
+        "reference_codes": [
+          "000008859"
+        ]
+      }
+    },
+    {
+      "id": "teacher-polyakov-vs",
+      "entity_type": "teacher",
+      "input": "Поляков В.С.",
+      "expected": {
+        "normalized": "Поляков В.С.",
+        "status": "matched",
+        "reference_codes": [
+          "000005322"
+        ]
+      }
+    },
+    {
+      "id": "teacher-polyakov-iv",
+      "entity_type": "teacher",
+      "input": "Поляков И.В.",
+      "expected": {
+        "normalized": "Поляков И.В.",
+        "status": "matched",
+        "reference_codes": [
+          "000008930"
+        ]
+      }
+    },
+    {
+      "id": "teacher-polyakov-surname",
+      "entity_type": "teacher",
+      "input": "Поляков",
+      "expected": {
+        "normalized": "Поляков",
+        "status": "ambiguous",
+        "reference_codes": [
+          "000005322",
+          "000005323",
+          "000008929",
+          "000008930",
+          "000009280"
+        ]
+      }
+    },
+    {
+      "id": "teacher-abramenko-different-initials",
+      "entity_type": "teacher",
+      "input": "Абраменко С.А. ",
+      "expected": {
+        "normalized": "Абраменко С.А.",
+        "status": "matched",
+        "reference_codes": [
+          "000072118"
+        ]
+      }
+    },
+    {
+      "id": "teacher-kulyukin-missing",
+      "entity_type": "teacher",
+      "input": "Кулюкин К.С.",
+      "expected": {
+        "normalized": "Кулюкин К.С.",
+        "status": "not_found",
+        "reference_codes": []
+      }
+    },
+    {
+      "id": "subject-math-analysis",
+      "entity_type": "subject",
+      "input": "МАТЕМАТИЧЕСКИЙ АНАЛИЗ",
+      "expected": {
+        "normalized": "Математический анализ",
+        "status": "matched",
+        "reference_codes": [
+          "000000030"
+        ]
+      }
+    },
+    {
+      "id": "subject-foreign-language-spaces",
+      "entity_type": "subject",
+      "input": "ИН.  ЯЗЫК",
+      "expected": {
+        "normalized": "ИН. ЯЗЫК",
+        "status": "matched",
+        "reference_codes": [
+          "000000016"
+        ]
+      }
+    },
+    {
+      "id": "subject-foreign-language-abbreviation",
+      "entity_type": "subject",
+      "input": "ИН. ЯЗ.",
+      "expected": {
+        "normalized": "ИН. ЯЗ.",
+        "status": "matched",
+        "reference_codes": [
+          "000000016"
+        ]
+      }
+    },
+    {
+      "id": "subject-safety-abbreviation",
+      "entity_type": "subject",
+      "input": "БЖД",
+      "expected": {
+        "normalized": "БЖД",
+        "status": "matched",
+        "reference_codes": [
+          "000000046"
+        ]
+      }
+    },
+    {
+      "id": "subject-safety-full",
+      "entity_type": "subject",
+      "input": "БЕЗОПАСНОСТЬ ЖИЗНЕДЕЯТЕЛЬНОСТИ",
+      "expected": {
+        "normalized": "Безопасность жизнедеятельности",
+        "status": "matched",
+        "reference_codes": [
+          "000000046"
+        ]
+      }
+    },
+    {
+      "id": "subject-ecology",
+      "entity_type": "subject",
+      "input": "ЭКОЛОГИЯ",
+      "expected": {
+        "normalized": "Экология",
+        "status": "matched",
+        "reference_codes": [
+          "000000135"
+        ]
+      }
+    },
+    {
+      "id": "subject-automotive-ecology",
+      "entity_type": "subject",
+      "input": "ЭКОЛОГИЯ АВТОМОБИЛЬНОГО ТРАНСПОРТА",
+      "expected": {
+        "normalized": "Экология автомобильного транспорта",
+        "status": "matched",
+        "reference_codes": [
+          "000000827"
+        ]
+      }
+    },
+    {
+      "id": "subject-programming",
+      "entity_type": "subject",
+      "input": "ПРОГРАММИРОВАНИЕ     ",
+      "expected": {
+        "normalized": "Программирование",
+        "status": "matched",
+        "reference_codes": [
+          "000001160"
+        ]
+      }
+    },
+    {
+      "id": "subject-informatics-and-programming",
+      "entity_type": "subject",
+      "input": "ИНФОРМАТИКА И ПРОГРАММИРОВАНИЕ",
+      "expected": {
+        "normalized": "Информатика и программирование",
+        "status": "matched",
+        "reference_codes": [
+          "000001711"
+        ]
+      }
+    },
+    {
+      "id": "subject-sustainable-economics",
+      "entity_type": "subject",
+      "input": "ЭКОНОМИКА УСТОЙЧИВОГО РАЗВИТИЯ ",
+      "expected": {
+        "normalized": "Экономика устойчивого развития",
+        "status": "matched",
+        "reference_codes": [
+          "000006738"
+        ]
+      }
+    },
+    {
+      "id": "subject-extended-reality-hardware-missing",
+      "entity_type": "subject",
+      "input": "АППАРАТНОЕ ОБЕСПЕЧЕНИЕ ТЕХНОЛОГИЙ РАСШИРЕННОЙ РЕАЛЬНОСТИ",
+      "expected": {
+        "normalized": "Аппаратное обеспечение технологий расширенной реальности",
+        "status": "matched",
+        "reference_codes": [
+          "8392"
+        ]
+      }
+    },
+    {
+      "id": "subject-ma-ambiguous",
+      "entity_type": "subject",
+      "input": "МА",
+      "expected": {
+        "normalized": "МА",
+        "status": "matched",
+        "reference_codes": [
+          "000000030"
+        ]
+      }
+    },
+    {
+      "id": "subject-op-ambiguous",
+      "entity_type": "subject",
+      "input": "ОП",
+      "expected": {
+        "normalized": "ОП",
+        "status": "ambiguous",
+        "reference_codes": [
+          "000000145",
+          "000000196",
+          "000000220",
+          "000005785"
+        ]
+      }
+    },
+    {
+      "id": "teacher-belov-identical-initials",
+      "entity_type": "teacher",
+      "input": "Белов А.А.",
+      "expected": {
+        "normalized": "Белов А.А.",
+        "status": "ambiguous",
+        "reference_codes": [
+          "000005537",
+          "000035081"
+        ]
+      }
+    },
+    {
+      "id": "subject-mathematical-reasoning-reference-missing",
+      "entity_type": "subject",
+      "input": "МАТЕМАТИЧЕСКИЕ ОСНОВЫ ФОРМАЛЬНЫХ РАССУЖДЕНИЙ И ТЕОРИЯ АЛГОРИТМОВ",
+      "expected": {
+        "normalized": "МАТЕМАТИЧЕСКИЕ ОСНОВЫ ФОРМАЛЬНЫХ РАССУЖДЕНИЙ И ТЕОРИЯ АЛГОРИТМОВ",
+        "status": "not_found",
+        "reference_codes": []
+      }
+    },
+    {
+      "id": "teacher-nesterov-title-pr",
+      "entity_type": "teacher",
+      "input": "пр. Нестеров П.Ю.",
+      "expected": {
+        "normalized": "Нестеров П.Ю.",
+        "status": "matched",
+        "reference_codes": [
+          "000058698"
+        ]
+      }
+    },
+    {
+      "id": "subject-machine-learning-neural-networks",
+      "entity_type": "subject",
+      "input": "МАШИННОЕ ОБУЧЕНИЕ и ИНС",
+      "expected": {
+        "normalized": "МАШИННОЕ ОБУЧЕНИЕ и ИНС",
+        "status": "matched",
+        "reference_codes": [
+          "8398"
+        ]
+      }
+    }
+  ]
+}
