@@ -55,11 +55,7 @@ def known_transformer_ids() -> frozenset[str]:
 @register("decode_re_spaces")
 def decode_re_spaces(re_spaces: str) -> str:
     """Упрощённый regex-helper: пробелы → \\s*/\\s+/\\s."""
-    return (
-        re_spaces.replace("   ", r"\s")
-        .replace("  ", r"\s+")
-        .replace(" ", r"\s*")
-    )
+    return re_spaces.replace("   ", r"\s").replace("  ", r"\s+").replace(" ", r"\s*")
 
 
 @register("shrink_extra_inner_spaces")

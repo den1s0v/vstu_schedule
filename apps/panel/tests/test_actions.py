@@ -101,11 +101,23 @@ def test_panel_actions_invalidate_filter_options_cache_after_success(
     monkeypatch.setattr(
         actions, "invalidate_cached_filter_options", lambda: invalidations.append(1)
     )
+    monkeypatch.setattr(
+        "apps.panel.services.corrections.timetable.seed_dictionary_from_orm",
+        lambda *args, **kwargs: None,
+    )
+    monkeypatch.setattr(
+        "apps.panel.services.corrections.import_flags.build_import_resolver",
+        lambda **kwargs: None,
+    )
     monkeypatch.setattr(actions.ReferenceImporter, "import_subject_reference", lambda data: None)
     monkeypatch.setattr(actions.ReferenceImporter, "import_teacher_reference", lambda data: None)
     monkeypatch.setattr(actions.ReferenceImporter, "import_student_reference", lambda data: None)
     monkeypatch.setattr(actions.ReferenceImporter, "import_place_reference", lambda data: None)
-    monkeypatch.setattr(actions.EventImporter, "import_events", lambda data: None)
+    monkeypatch.setattr(
+        actions.EventImporter,
+        "import_events",
+        lambda data, *, resolver=None, corrections_strict=False: None,
+    )
     monkeypatch.setattr(actions, "create_common_time_slots", lambda: True)
     upload_path = tmp_path / "reference.json"
     upload_path.write_text("[]", encoding="utf-8")

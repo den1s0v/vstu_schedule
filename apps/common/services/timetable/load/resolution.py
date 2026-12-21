@@ -62,21 +62,15 @@ class ResolutionReport:
 
     def note_ambiguous(self, value: str, entity_type: EntityType) -> None:
         self.ambiguous += 1
-        self.details.append(
-            {"value": value, "status": "ambiguous", "entity_type": entity_type}
-        )
+        self.details.append({"value": value, "status": "ambiguous", "entity_type": entity_type})
 
     def note_fallback(self, value: str, entity_type: EntityType) -> None:
         self.fallback += 1
-        self.details.append(
-            {"value": value, "status": "fallback", "entity_type": entity_type}
-        )
+        self.details.append({"value": value, "status": "fallback", "entity_type": entity_type})
 
     def note_skipped(self, value: str, entity_type: EntityType) -> None:
         self.skipped += 1
-        self.details.append(
-            {"value": value, "status": "skipped", "entity_type": entity_type}
-        )
+        self.details.append({"value": value, "status": "skipped", "entity_type": entity_type})
 
     def as_dict(self) -> dict[str, Any]:
         return {

@@ -98,9 +98,7 @@ def resolve_case_manually(
         case.status = DisambiguationCase.Status.RESOLVED
         approve_link(variant=case.variant, correct_object=correct_object, actor=actor)
     stamp_update(case, actor)
-    case.save(
-        update_fields=["selected_object", "status", "updated_by", "updated_at"]
-    )
+    case.save(update_fields=["selected_object", "status", "updated_by", "updated_at"])
     return case
 
 

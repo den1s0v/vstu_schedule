@@ -59,7 +59,9 @@ def _apply_one_rule(text: str, rule: RewriteRuleDTO) -> tuple[str, bool]:
     raise ValueError(f"Неизвестный режим правила: {rule.mode}")
 
 
-def apply_rewrite(text: str, rules: list[RewriteRuleDTO] | tuple[RewriteRuleDTO, ...]) -> RewriteResult:
+def apply_rewrite(
+    text: str, rules: list[RewriteRuleDTO] | tuple[RewriteRuleDTO, ...]
+) -> RewriteResult:
     """
     Применить правила L1 в порядке priority, id.
 

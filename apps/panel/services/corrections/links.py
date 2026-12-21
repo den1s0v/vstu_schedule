@@ -44,9 +44,7 @@ def approve_link(
     link.source = VariantObjectLink.Source.MANUAL
     link.score = max(link.score, score)
     stamp_update(link, actor)
-    link.save(
-        update_fields=["status", "source", "score", "updated_by", "updated_at"]
-    )
+    link.save(update_fields=["status", "source", "score", "updated_by", "updated_at"])
     return link
 
 

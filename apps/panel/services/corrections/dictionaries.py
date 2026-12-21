@@ -159,9 +159,7 @@ def import_dictionary(
                 link.source = VariantObjectLink.Source.IMPORT
                 link.score = 1.0
                 stamp_update(link, actor)
-                link.save(
-                    update_fields=["status", "source", "score", "updated_by", "updated_at"]
-                )
+                link.save(update_fields=["status", "source", "score", "updated_by", "updated_at"])
 
         for alias in item.get("aliases") or []:
             if not isinstance(alias, str) or not alias or alias == canonical_value:
@@ -195,9 +193,7 @@ def import_dictionary(
     if rematch_unlinked:
         from apps.panel.corrections.models import SpellingVariant
 
-        unlinked = SpellingVariant.objects.filter(
-            scope=scope, entity_type=entity_type
-        ).exclude(
+        unlinked = SpellingVariant.objects.filter(scope=scope, entity_type=entity_type).exclude(
             object_links__status__in=[
                 VariantObjectLink.Status.PENDING,
                 VariantObjectLink.Status.APPROVED,

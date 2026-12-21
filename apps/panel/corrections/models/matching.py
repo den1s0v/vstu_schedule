@@ -98,7 +98,9 @@ class SpellingVariant(EditableModel):
             ),
         ]
         indexes: ClassVar = [
-            models.Index(fields=["scope", "entity_type", "value"], name="panel_svar_scope_type_val_idx"),
+            models.Index(
+                fields=["scope", "entity_type", "value"], name="panel_svar_scope_type_val_idx"
+            ),
         ]
 
     def __str__(self) -> str:

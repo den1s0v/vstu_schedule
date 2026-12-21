@@ -75,7 +75,9 @@ def corrections_l1(request: HttpRequest) -> HttpResponse:
                 rule.save()
                 messages.success(request, gettext("Правило обновлено."))
             else:
-                rule = TextRewriteRule(scope=scope, created_by=request.user, updated_by=request.user, **data)
+                rule = TextRewriteRule(
+                    scope=scope, created_by=request.user, updated_by=request.user, **data
+                )
                 rule.save()
                 messages.success(request, gettext("Правило создано."))
             return redirect(f"{request.path}?scope={scope.key}")
@@ -186,8 +188,12 @@ def corrections_l2(request: HttpRequest) -> HttpResponse:
                     "updated_by": request.user,
                 },
             )
-            policy.auto_link_threshold = float(request.POST.get("auto_link_threshold") or policy.auto_link_threshold)
-            policy.suggest_threshold = float(request.POST.get("suggest_threshold") or policy.suggest_threshold)
+            policy.auto_link_threshold = float(
+                request.POST.get("auto_link_threshold") or policy.auto_link_threshold
+            )
+            policy.suggest_threshold = float(
+                request.POST.get("suggest_threshold") or policy.suggest_threshold
+            )
             policy.confirmation_threshold = int(
                 request.POST.get("confirmation_threshold") or policy.confirmation_threshold
             )

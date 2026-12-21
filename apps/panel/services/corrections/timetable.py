@@ -78,9 +78,7 @@ def seed_dictionary_from_orm(
                 for obj in qs.iterator()
             )
         elif entity_type == "teacher":
-            qs = EventParticipant.objects.filter(
-                role=EventParticipant.Role.TEACHER, is_group=False
-            )
+            qs = EventParticipant.objects.filter(role=EventParticipant.Role.TEACHER, is_group=False)
             if pk_filter is not None:
                 qs = qs.filter(pk__in=pk_filter)
             items.extend(
@@ -93,9 +91,7 @@ def seed_dictionary_from_orm(
                 for obj in qs.iterator()
             )
         elif entity_type == "group":
-            qs = EventParticipant.objects.filter(
-                role=EventParticipant.Role.STUDENT, is_group=True
-            )
+            qs = EventParticipant.objects.filter(role=EventParticipant.Role.STUDENT, is_group=True)
             if pk_filter is not None:
                 qs = qs.filter(pk__in=pk_filter)
             items.extend(
@@ -354,10 +350,7 @@ class CorrectionsEntityResolver:
             # Однозначный clustered — создать ORM только если нет конкурентов
             if preferred_id is not None or (
                 result.match.auto_linked_object_id == obj.pk
-                or (
-                    len(result.match.linked_object_ids) <= 1
-                    and len(result.match.candidates) <= 1
-                )
+                or (len(result.match.linked_object_ids) <= 1 and len(result.match.candidates) <= 1)
             ):
                 return ensure_orm_for_object(obj, actor=self.actor)
             return None

@@ -164,9 +164,7 @@ def match_variant(
     from apps.panel.services.corrections.policies import maybe_create_from_cluster
 
     scope = get_or_create_scope(scope_key, actor=actor)
-    variant = get_or_create_variant(
-        scope=scope, entity_type=entity_type, value=value, actor=actor
-    )
+    variant = get_or_create_variant(scope=scope, entity_type=entity_type, value=value, actor=actor)
     forbidden = _forbidden_object_ids(variant)
 
     policy = EntityCreationPolicy.objects.filter(
@@ -229,7 +227,9 @@ def match_variant(
         if record_stats:
             record_usage(kind=CorrectionUsageKindObject, target_id=obj.id, input_text=value)
 
-    elif not linked_ids and not high and not [c for c in candidates if c.score >= suggest_threshold]:
+    elif (
+        not linked_ids and not high and not [c for c in candidates if c.score >= suggest_threshold]
+    ):
         created = maybe_create_from_cluster(
             scope=scope,
             entity_type=entity_type,

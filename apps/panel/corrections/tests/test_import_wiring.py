@@ -124,10 +124,13 @@ def test_seed_dictionary_idempotent():
     stats1 = seed_dictionary_from_orm(entity_types=("subject",))
     stats2 = seed_dictionary_from_orm(entity_types=("subject",))
     assert stats1["created"] >= 1
-    assert CorrectObject.objects.filter(
-        entity_type="subject",
-        external_id=external_id_for("common.subject", subject.pk),
-    ).count() == 1
+    assert (
+        CorrectObject.objects.filter(
+            entity_type="subject",
+            external_id=external_id_for("common.subject", subject.pk),
+        ).count()
+        == 1
+    )
     assert stats2["created"] == 0
     assert stats2["updated"] >= 1
 

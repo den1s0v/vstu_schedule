@@ -15,9 +15,9 @@ from apps.panel.corrections.models import (
 
 
 def active_rewrite_rules(scope_id: int) -> QuerySet[TextRewriteRule]:
-    return TextRewriteRule.objects.filter(
-        scope_id=scope_id, enabled=True
-    ).order_by("priority", "id")
+    return TextRewriteRule.objects.filter(scope_id=scope_id, enabled=True).order_by(
+        "priority", "id"
+    )
 
 
 def rewrite_rules_for_scope(scope_id: int) -> QuerySet[TextRewriteRule]:
@@ -25,9 +25,9 @@ def rewrite_rules_for_scope(scope_id: int) -> QuerySet[TextRewriteRule]:
 
 
 def correct_objects_for_type(scope_id: int, entity_type: str) -> QuerySet[CorrectObject]:
-    return CorrectObject.objects.filter(
-        scope_id=scope_id, entity_type=entity_type
-    ).order_by("canonical_value", "id")
+    return CorrectObject.objects.filter(scope_id=scope_id, entity_type=entity_type).order_by(
+        "canonical_value", "id"
+    )
 
 
 def variants_for_type(scope_id: int, entity_type: str) -> QuerySet[SpellingVariant]:
@@ -37,10 +37,10 @@ def variants_for_type(scope_id: int, entity_type: str) -> QuerySet[SpellingVaria
 
 
 def open_disambiguation_cases(scope_id: int | None = None) -> QuerySet[DisambiguationCase]:
-    qs = DisambiguationCase.objects.filter(
-        status=DisambiguationCase.Status.OPEN
-    ).select_related("variant", "selected_object", "scope").prefetch_related(
-        "candidates__correct_object"
+    qs = (
+        DisambiguationCase.objects.filter(status=DisambiguationCase.Status.OPEN)
+        .select_related("variant", "selected_object", "scope")
+        .prefetch_related("candidates__correct_object")
     )
     if scope_id is not None:
         qs = qs.filter(scope_id=scope_id)
@@ -64,6 +64,5 @@ def usage_map(kind: str, target_ids: list[int]) -> dict[int, tuple[int, int]]:
         .annotate(total=Sum("count"), unique=Count("id"))
     )
     return {
-        int(row["target_id"]): (int(row["total"] or 0), int(row["unique"] or 0))
-        for row in rows
+        int(row["target_id"]): (int(row["total"] or 0), int(row["unique"] or 0)) for row in rows
     }

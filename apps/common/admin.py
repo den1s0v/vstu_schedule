@@ -521,7 +521,9 @@ class AbstractEventAdmin(BaseAdmin):
             if preview["changes"]:
                 changed += 1
             unresolved += len(preview["unresolved"])
-        messages.success(request, f"Обновлено событий: {changed}. Неоднозначных полей: {unresolved}.")
+        messages.success(
+            request, f"Обновлено событий: {changed}. Неоднозначных полей: {unresolved}."
+        )
         if unresolved:
             messages.info(request, "Очередь L3: /panel/corrections/l3/")
 

@@ -51,9 +51,7 @@ def maybe_create_from_cluster(
         candidates.append(seed_variant)
 
     cluster = [
-        v
-        for v in candidates
-        if similarity(seed_variant.value, v.value) >= policy.suggest_threshold
+        v for v in candidates if similarity(seed_variant.value, v.value) >= policy.suggest_threshold
     ]
     if len(cluster) < policy.confirmation_threshold:
         logger.debug(

@@ -45,9 +45,7 @@ def test_dictionary_import_and_equality(scope) -> None:
     assert stats["created"] == 1
     obj = CorrectObject.objects.get(external_id="t1")
     assert obj.origin == CorrectObject.Origin.IMPORTED
-    assert VariantObjectLink.objects.filter(
-        correct_object=obj, variant__value="Иванов АА"
-    ).exists()
+    assert VariantObjectLink.objects.filter(correct_object=obj, variant__value="Иванов АА").exists()
 
     # rematch exact alias
     result = match_variant(value="Иванов АА", entity_type="teacher", scope_key="global")
@@ -64,9 +62,7 @@ def test_forbidden_blocks_autolink(scope) -> None:
         canonical_value="Иванов А.Б.",
         origin=CorrectObject.Origin.IMPORTED,
     )
-    variant = SpellingVariant.objects.create(
-        scope=scope, entity_type="teacher", value="Иванов АА"
-    )
+    variant = SpellingVariant.objects.create(scope=scope, entity_type="teacher", value="Иванов АА")
     forbid_link(variant=variant, correct_object=obj)
 
     EntityCreationPolicy.objects.create(

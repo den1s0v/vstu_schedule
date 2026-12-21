@@ -55,7 +55,9 @@ class TextRewriteRule(EditableModel):
         verbose_name_plural = "Правила перезаписи"
         ordering: ClassVar = ["priority", "id"]
         indexes: ClassVar = [
-            models.Index(fields=["scope", "enabled", "priority"], name="panel_rewr_scope_en_prio_idx"),
+            models.Index(
+                fields=["scope", "enabled", "priority"], name="panel_rewr_scope_en_prio_idx"
+            ),
             models.Index(fields=["mode", "priority"], name="panel_rewr_mode_prio_idx"),
         ]
 

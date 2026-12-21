@@ -69,7 +69,9 @@ class DisambiguationCase(EditableModel):
         ]
         indexes: ClassVar = [
             models.Index(fields=["status"], name="panel_dcase_status_idx"),
-            models.Index(fields=["scope", "entity_type", "status"], name="panel_dcase_scope_type_st_idx"),
+            models.Index(
+                fields=["scope", "entity_type", "status"], name="panel_dcase_scope_type_st_idx"
+            ),
         ]
 
     def __str__(self) -> str:
