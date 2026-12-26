@@ -17,6 +17,8 @@
     <link rel="manifest" href="/manifest.ru.webmanifest">
   {% endif %}
   <link href="{% static 'css/schedule.css' %}" rel="stylesheet">
+  <link href="{% static 'css/schedule-dark.css' %}" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark-theme">
+  <script src="{% static 'js/theme.js' %}"></script>
 </head>
 <body>
   {% include "timetable/header.html" %}

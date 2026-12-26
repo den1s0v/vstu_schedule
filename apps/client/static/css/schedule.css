@@ -47,57 +47,6 @@
   --shadow-soft: 0 3px 12px rgba(15, 23, 42, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --header-start: #123457;
-    --header-end: #164572;
-    --primary: #126fc1;
-    --primary-hover: #0c60ab;
-    --accent: #83c4ff;
-    --accent-dark: #b4dcff;
-    --accent-soft: #1d3c5b;
-    --accent-ink: #b4dcff;
-    --accent-border: #3a6187;
-    --ink: #e7edf6;
-    --muted: #a9b8cb;
-    --secondary: #cbd6e5;
-    --placeholder: #9cacc1;
-    --border: #38495f;
-    --surface: #192536;
-    --surface-alt: #202e41;
-    --field-bg: #121d2c;
-    --hover: rgba(255, 255, 255, 0.1);
-    --focus: #6baeea;
-    --focus-ring: rgba(131, 196, 255, 0.22);
-    --toggle-off: #566a83;
-    --page: #101927;
-    --success-soft: #173c32;
-    --success-border: #346b58;
-    --success: #92e4bc;
-    --warning-soft: #40331e;
-    --warning-border: #806334;
-    --warning: #ffda8b;
-    --danger-soft: #482632;
-    --danger-border: #854354;
-    --canceled-bg: #332531;
-    --danger: #ffabb8;
-    --lecture: #dcc2ff;
-    --lecture-bg: #392d50;
-    --lecture-border: #614d83;
-    --practice: #f6d395;
-    --practice-bg: #42351f;
-    --practice-border: #765d35;
-    --lab: #a7e1c0;
-    --lab-bg: #213d34;
-    --lab-border: #406855;
-    --tooltip-bg: #e7edf6;
-    --tooltip-ink: #142033;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-    --shadow-soft: 0 3px 12px rgba(0, 0, 0, 0.16);
-  }
-}
-
 * {
   box-sizing: border-box;
 }
@@ -221,19 +170,48 @@ select {
   font-size: 0.8rem;
 }
 
+.header-link,
+.theme-toggle,
+.language-select {
+  min-height: 30px;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
 .header-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: white;
   padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
   font-weight: 500;
 }
 
-.header-link:hover {
+.theme-toggle:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.theme-toggle .icon {
+  display: block;
+}
+
+.theme-toggle .lucide-contrast path {
+  fill: currentColor;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.header-link:hover,
+.theme-toggle:hover {
   color: white;
   text-decoration: none;
   background: rgba(255, 255, 255, 0.12);
@@ -244,15 +222,9 @@ select {
 }
 
 .language-select {
-  min-height: 30px;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
   padding: 4px 26px 4px 9px;
   font-size: 0.78rem;
   font-weight: 600;
-  cursor: pointer;
 }
 
 .language-select option {
@@ -1428,6 +1400,11 @@ select.control[multiple] option:checked {
 @media (max-width: 640px) {
   .main {
     padding-top: 12px;
+  }
+
+  .header-link {
+    flex-basis: 100%;
+    justify-content: flex-end;
   }
 
   .brand-logo {
