@@ -34,7 +34,15 @@ def test_schedule_page_renders(client):
     assert 'name="group[]"' not in content
     assert 'aria-controls="addition-filters-container"' in content
     assert 'aria-expanded="false"' in content
-    assert '<meta name="theme-color" content="#0876cf">' in content
+    assert '<meta name="color-scheme" content="light dark">' in content
+    assert (
+        '<meta name="theme-color" content="#0876cf" media="(prefers-color-scheme: light)">'
+        in content
+    )
+    assert (
+        '<meta name="theme-color" content="#164572" media="(prefers-color-scheme: dark)">'
+        in content
+    )
     assert f'<link rel="apple-touch-icon" href="{static("pwa/icon-180.png")}">' in content
     assert '<link rel="manifest" href="/manifest.ru.webmanifest">' in content
     assert 'navigator.serviceWorker.register("/sw.js")' in content
