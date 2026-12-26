@@ -23,6 +23,18 @@
             {% endfor %}
           </select>
         </form>
+        <button
+          type="button"
+          class="theme-toggle"
+          hidden
+          data-auto="{% translate 'Тема по системе. Включить светлую тему' %}"
+          data-light="{% translate 'Светлая тема. Включить тёмную тему' %}"
+          data-dark="{% translate 'Тёмная тема. Использовать системную тему' %}"
+        >
+          <span data-theme-icon="auto"><i data-lucide="contrast" class="icon" aria-hidden="true"></i></span>
+          <span data-theme-icon="light" hidden><i data-lucide="sun" class="icon" aria-hidden="true"></i></span>
+          <span data-theme-icon="dark" hidden><i data-lucide="moon" class="icon" aria-hidden="true"></i></span>
+        </button>
         <a class="header-link" href="https://www.vstu.ru/" rel="noopener">
           <i data-lucide="external-link" class="icon" aria-hidden="true"></i>
           {% translate "Официальный сайт" %}

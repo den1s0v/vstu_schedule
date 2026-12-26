@@ -168,7 +168,19 @@ msgstr "The schedule may contain inaccuracies"
 msgid "Язык"
 msgstr "Language"
 
-#: .\templates\timetable\header.html:28
+#: .\templates\timetable\header.html:30
+msgid "Тема по системе. Включить светлую тему"
+msgstr "System theme. Switch to light theme"
+
+#: .\templates\timetable\header.html:31
+msgid "Светлая тема. Включить тёмную тему"
+msgstr "Light theme. Switch to dark theme"
+
+#: .\templates\timetable\header.html:32
+msgid "Тёмная тема. Использовать системную тему"
+msgstr "Dark theme. Follow system theme"
+
+#: .\templates\timetable\header.html:40
 msgid "Официальный сайт"
 msgstr "Official website"
 
