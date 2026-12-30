@@ -105,13 +105,16 @@ def is_events_follow_each_other(first_event: Event, second_event: Event) -> bool
     # Consider Events to be consecutive
     # when their time slot follow one after other
 
-    # Takes FIRST digit from SECOND_EVENT time slot alt name ('3-4' -> 3)
-    # and LAST digit from FIRST_EVENT time slot alt name ('1-2' -> 2)
-    # then subtracts second one from first one (3 - 2)
-    return (
-        int(re.findall(r"\d+", second_event.time_slot_override.alt_name)[0])
-        - int(re.findall(r"\d+", first_event.time_slot_override.alt_name)[-1])
-    ) == 1
+    first_slot = first_event.time_slot_override
+    second_slot = second_event.time_slot_override
+    if first_slot is None or second_slot is None:
+        return False
+
+    first_numbers = re.findall(r"\d+", first_slot.alt_name or "")
+    second_numbers = re.findall(r"\d+", second_slot.alt_name or "")
+    if not first_numbers or not second_numbers:
+        return False
+    return int(second_numbers[0]) - int(first_numbers[-1]) == 1
 
 
 def is_similar_events(first_event: Event, second_event: Event) -> bool:

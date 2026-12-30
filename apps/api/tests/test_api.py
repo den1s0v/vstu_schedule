@@ -5,6 +5,7 @@ from datetime import date, time
 from http import HTTPStatus
 
 import pytest
+from django.core.cache.backends.locmem import LocMemCache
 from django.test import Client
 from django.urls import reverse
 from icalendar import Calendar, vRecur
@@ -27,6 +28,13 @@ from apps.common.models import (
     Subject,
     TimeSlot,
 )
+
+
+@pytest.fixture(autouse=True)
+def isolate_rate_limits(monkeypatch: pytest.MonkeyPatch) -> None:
+    cache = LocMemCache("api-rate-limits", {})
+    cache.clear()
+    monkeypatch.setattr("apps.api.services.rate_limits.cache", cache)
 
 
 @pytest.mark.django_db
@@ -118,6 +126,7 @@ def test_export_schedule_csv_uses_schedule_event_rows(client):
 @pytest.mark.django_db
 def test_export_schedule_ics_uses_recurring_event(client):
     event = _create_event()
+    assert event.abstract_event is not None
 
     response = client.get(reverse("api:export"), {"format": "ics"})
 
@@ -225,6 +234,7 @@ def test_export_schedule_includes_full_moved_exception(client):
 @pytest.mark.django_db
 def test_export_schedule_ics_uses_recurrence_id_for_moved_exception(client):
     event = _create_event()
+    assert event.abstract_event is not None
     event.date = date(2026, 2, 1)
     event.save()
     DayDateOverride.objects.create(
@@ -302,9 +312,10 @@ def test_export_schedule_filters_base_places(client):
 @pytest.mark.django_db
 def test_export_schedule_excludes_inactive_schedules(client):
     event = _create_event()
-    Schedule.objects.filter(pk=event.abstract_event.schedule_id).update(
-        status=Schedule.Status.ARCHIVE
-    )
+    assert event.abstract_event is not None
+    schedule = event.abstract_event.schedule
+    assert schedule is not None
+    Schedule.objects.filter(pk=schedule.pk).update(status=Schedule.Status.ARCHIVE)
 
     response = client.get(reverse("api:export"))
 
@@ -315,9 +326,12 @@ def test_export_schedule_excludes_inactive_schedules(client):
 @pytest.mark.django_db
 def test_export_schedule_rejects_invalid_repetition_period(client):
     event = _create_event()
-    ScheduleTemplate.objects.filter(pk=event.abstract_event.schedule.schedule_template_id).update(
-        repetition_period=0
-    )
+    assert event.abstract_event is not None
+    schedule = event.abstract_event.schedule
+    assert schedule is not None
+    template = schedule.schedule_template
+    assert template is not None
+    ScheduleTemplate.objects.filter(pk=template.pk).update(repetition_period=0)
 
     response = client.get(reverse("api:export"))
 
@@ -339,6 +353,7 @@ def test_export_schedule_enforces_combined_record_limit(client, monkeypatch):
 def test_export_schedule_uses_single_recurrence_for_holds_on_date(client):
     event = _create_event()
     abstract_event = event.abstract_event
+    assert abstract_event is not None
     abstract_event.holds_on_date = date(2026, 3, 10)
     AbstractEvent.objects.filter(pk=abstract_event.pk).update(
         holds_on_date=abstract_event.holds_on_date
@@ -436,6 +451,18 @@ def test_export_filename_header_encodes_cyrillic_filters(client):
     )
 
 
+@pytest.mark.parametrize("accept", ["text/csv", "text/calendar", "text/html"])
+def test_export_rate_limit_returns_json(
+    client: Client, monkeypatch: pytest.MonkeyPatch, accept: str
+) -> None:
+    monkeypatch.setattr("apps.api.services.rate_limits.EXPORT_ANONYMOUS_RATE_LIMIT", 0)
+
+    response = client.get(reverse("api:export"), HTTP_ACCEPT=accept)
+
+    assert response.status_code == HTTPStatus.TOO_MANY_REQUESTS
+    assert response.json()["detail"][0]["msg"]
+
+
 @pytest.mark.django_db
 def test_export_works_with_browser_accept_header(client):
     _create_event()
@@ -456,6 +483,13 @@ def test_model_endpoint_requires_auth(client: Client) -> None:
 
     assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert response["WWW-Authenticate"] == "Bearer"
+
+
+def test_token_rejects_malformed_json(client: Client) -> None:
+    response = client.post(reverse("api:token"), data=b"{", content_type="application/json")
+
+    assert response.status_code == HTTPStatus.BAD_REQUEST
+    assert response.json()["detail"][0]["type"] == "value_error"
 
 
 @pytest.mark.django_db

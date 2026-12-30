@@ -89,7 +89,7 @@ class Alert(models.Model):
             self.Category.WARNING: "alert-triangle",
             self.Category.SUCCESS: "check",
             self.Category.NOTICE: "info",
-        }[self.category]
+        }[self.Category(self.category)]
 
     @property
     def is_currently_active(self) -> bool:

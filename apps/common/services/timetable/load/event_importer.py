@@ -121,6 +121,8 @@ class EventImporter:
         #   03.09
         DAY_MONTH_DATE_REG_EX = r"(\d{1,2}.\d{1,2})"
 
+        if schedule.metadata is None:
+            raise ValueError(f"Для расписания {schedule.pk} не задан учебный год.")
         LEFT_YEAR, RIGHT_YEAR = schedule.metadata.years.split("-", 1)
         is_something_corrected = False
         corrected_holds_on_date: set[str] = set()
@@ -158,6 +160,8 @@ class EventImporter:
                     "%d.%m.%Y",
                 ).date()
 
+                if schedule.schedule_template is None:
+                    raise ValueError(f"Для расписания {schedule.pk} не задан шаблон.")
                 while from_date <= to_date:
                     corrected_holds_on_date.add(from_date.strftime("%d.%m.%Y"))
 
@@ -177,6 +181,10 @@ class EventImporter:
                     "%d.%m.%Y",
                 ).date()
 
+                if schedule.schedule_template is None or schedule.end_date is None:
+                    raise ValueError(
+                        f"Для расписания {schedule.pk} не задан шаблон или конец семестра."
+                    )
                 while from_date <= schedule.end_date:
                     corrected_holds_on_date.add(from_date.strftime("%d.%m.%Y"))
 
@@ -585,6 +593,8 @@ class EventImporter:
 
         calendar = {}
 
+        if schedule.metadata is None:
+            raise ValueError(f"Для расписания {schedule.pk} не задан учебный год.")
         LEFT_YEAR, RIGHT_YEAR = schedule.metadata.years.split("-", 1)
 
         for key in normalized_weeks:

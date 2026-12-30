@@ -295,10 +295,9 @@ class Schedule(CommonModel):
             ),
         ]
 
-    def __repr__(self):
-        return (
-            f"{self.Status(self.status).label}, {self.schedule_template.metadata}, {self.metadata}"
-        )
+    def __repr__(self) -> str:
+        template_metadata = self.schedule_template.metadata if self.schedule_template else None
+        return f"{self.Status(self.status).label}, {template_metadata}, {self.metadata}"
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
@@ -597,8 +596,9 @@ class AbstractEvent(CommonModel):
         return reverse("admin:common_abstractevent_change", args=[self.pk])
 
     @property
-    def department(self):
-        """Returns Event Department"""
+    def department(self) -> Department | None:
+        if self.schedule is None or self.schedule.schedule_template is None:
+            return None
         return self.schedule.schedule_template.department
 
     def get_groups(self):
@@ -626,7 +626,7 @@ class AbstractEvent(CommonModel):
         changes.is_created = True
 
         if self.holds_on_date:
-            changes.final_holds_on_date = self.holds_on_date
+            changes.final_holds_on_date = self.holds_on_date.isoformat()
 
         changes.final_kind = self.kind.name if self.kind else ""
 
@@ -665,7 +665,9 @@ class AbstractEvent(CommonModel):
             changes.final_date_time = AbstractEventChanges.str_from_date_time(self)
 
         if is_holds_on_date_changed:
-            changes.final_holds_on_date = self.holds_on_date
+            changes.final_holds_on_date = (
+                self.holds_on_date.isoformat() if self.holds_on_date else None
+            )
 
         if is_kind_changed:
             changes.final_kind = self.kind.name if self.kind else ""
@@ -795,12 +797,14 @@ class Event(CommonModel):
             models.Index(fields=["date", "time_slot_override"], name="event_date_time_idx"),
         ]
 
-    def __repr__(self):
+    def __repr__(self) -> str:
+        if self.abstract_event is None:
+            return f"Занятие {self.pk}"
         return f"Занятие по {self.abstract_event.subject.name}"
 
     @property
-    def department(self):
-        return self.abstract_event.schedule.schedule_template.department
+    def department(self) -> Department | None:
+        return self.abstract_event.department if self.abstract_event else None
 
     def get_groups(self):
         return self.participants_override.filter(is_group=True)
@@ -837,7 +841,7 @@ class Event(CommonModel):
             # need detach DayDateOverride from Event
             self.date_override = None
 
-    def check_canceling(self):
+    def check_canceling(self) -> None:
         """Checks Event date and attaching/detaching EventCancel if needed"""
 
         # skip manualy canceled events
@@ -847,6 +851,9 @@ class Event(CommonModel):
         from apps.common.selectors import Selector
         from apps.common.services.timetable.read.filters import DateFilter
         from apps.common.services.timetable.write.factories import apply_event_cancel
+
+        if self.date is None or self.department is None:
+            return
 
         reader = Selector({"department": self.department})
         reader.add_filter(DateFilter.from_singe_date(self.date))

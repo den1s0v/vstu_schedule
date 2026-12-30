@@ -11,6 +11,7 @@ from apps.common.models import (
     EventParticipant,
     EventPlace,
     Schedule,
+    ScheduleTemplate,
     Subject,
     TimeSlot,
 )
@@ -72,6 +73,13 @@ def create_abstract_event(
     return abstract_event
 
 
+def _schedule_template(abstract_event: AbstractEvent) -> ScheduleTemplate:
+    schedule = abstract_event.schedule
+    if schedule is None or schedule.schedule_template is None:
+        raise ValueError(f"Для занятия {abstract_event.pk} не задан шаблон расписания.")
+    return schedule.schedule_template
+
+
 def fill_semester_by_repeating(abstract_event: AbstractEvent) -> None:
     """Creates Events from given AbstractEvent
     for every semester working day
@@ -92,13 +100,14 @@ def fill_semester_by_repeating(abstract_event: AbstractEvent) -> None:
             calculate_semester_filling_parameters(abstract_event)
         )
 
+        repeatable = _schedule_template(abstract_event).repeatable
         while date_ <= semester_end_date:  # TODO: check < or <=
             if date_ >= semester_start_date:
                 create_event_for_date(date_, abstract_event)
 
                 # creating Event for only first acceptable date
                 # if abstract_event is not repeatable
-                if not abstract_event.schedule.schedule_template.repeatable:
+                if not repeatable:
                     break
 
             date_ += timedelta(days=repetition_period)
@@ -207,24 +216,26 @@ def calculate_semester_filling_parameters(
     Returns semester_start_date, semester_end_date, fill_from_date, repetition_period
     """
 
-    semester_start_date = abstract_event.schedule.start_date
+    schedule = abstract_event.schedule
+    if (
+        schedule is None
+        or schedule.start_date is None
+        or schedule.end_date is None
+        or schedule.starting_day_number is None
+    ):
+        raise ValueError(f"Для занятия {abstract_event.pk} не заданы параметры семестра.")
 
+    repetition_period = _schedule_template(abstract_event).repetition_period
     day_number_difference = (
-        abstract_event.abstract_day.day_number
-        - abstract_event.schedule.starting_day_number.day_number
+        abstract_event.abstract_day.day_number - schedule.starting_day_number.day_number
     )
 
-    fill_from_date = semester_start_date + timedelta(day_number_difference)
+    fill_from_date = schedule.start_date + timedelta(day_number_difference)
 
     if day_number_difference < 0:
-        fill_from_date += timedelta(abstract_event.schedule.schedule_template.repetition_period)
+        fill_from_date += timedelta(repetition_period)
 
-    return (
-        semester_start_date,
-        abstract_event.schedule.end_date,
-        fill_from_date,
-        abstract_event.schedule.schedule_template.repetition_period,
-    )
+    return schedule.start_date, schedule.end_date, fill_from_date, repetition_period
 
 
 def check_for_day_date_override(abstract_event: AbstractEvent) -> None:

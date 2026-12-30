@@ -79,6 +79,7 @@ def test_create_range_is_inclusive_idempotent_and_applies_to_events(
     first, second, later = sample_events
     data = {"left_date": "2026-11-02", "right_date": "2026-11-04"}
     if not all_departments:
+        assert first.department is not None
         data["departments"] = str(first.department.pk)
     expected_records = 6 if all_departments else 3
 
@@ -107,6 +108,7 @@ def test_single_date_preview_and_delete_respect_department_filter(
     admin_client: Client, sample_events: tuple[Event, Event, Event]
 ) -> None:
     first, second, _ = sample_events
+    assert first.department is not None
     create_cancellations(CancellationSelection(date(2026, 11, 2), date(2026, 11, 3)))
     filters = {"left_date": "2026-11-02", "departments": first.department.pk}
 

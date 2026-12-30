@@ -21,14 +21,14 @@ dependencies = [
     "xlsxwriter>=3.2.9",
     "xxhash>=3.7.0",
     "rapidfuzz>=3.14.5",
-    "django-modern-rest[jwt,msgspec,openapi]>=0.17.0",
+    "django-modern-rest[jwt,msgspec,openapi]>=0.18.2",
     "icalendar>=7.1.2",
     "markdown-it-py>=4.2.0",
 ]
 [dependency-groups]
 dev = [
-    "django-stubs>=6.0.3",
-    "django-stubs-ext>=6.0.3",
+    "django-stubs>=6.1.3",
+    "django-stubs-ext>=6.1.3",
     "pyright>=1.1.409",
     "pytest>=9.0.2",
     "pytest-django>=4.11.1",

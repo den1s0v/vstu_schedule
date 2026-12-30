@@ -1,11 +1,14 @@
 import base64
+from collections.abc import Mapping
 from http import HTTPStatus
+from typing import Any, override
 
 from django.http import HttpResponse, QueryDict
 from dmr import APIError, Body, Controller, ResponseSpec, modify, validate
+from dmr.cookies import NewCookie
 from dmr.errors import format_error
 from dmr.plugins.msgspec import MsgspecSerializer
-from dmr.renderers import FileRenderer, JsonRenderer
+from dmr.renderers import FileRenderer, JsonRenderer, Renderer
 
 from apps.api.models import ApiClient
 from apps.api.schemas import (
@@ -113,6 +116,25 @@ class ReferencePlacesController(ApiController):
 
 class ExportController(ApiController):
     """Export dated events or the abstract schedule."""
+
+    @override
+    def to_error(
+        self,
+        raw_data: Any,
+        *,
+        status_code: HTTPStatus,
+        headers: Mapping[str, str] | None = None,
+        cookies: Mapping[str, NewCookie] | None = None,
+        renderer: Renderer | None = None,
+    ) -> HttpResponse:
+        # FileRenderer advertises export formats but cannot serialize error objects.
+        return super().to_error(
+            raw_data,
+            status_code=status_code,
+            headers=headers,
+            cookies=cookies,
+            renderer=renderer or JsonRenderer(),
+        )
 
     @validate(
         ResponseSpec(

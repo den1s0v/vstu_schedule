@@ -183,12 +183,14 @@ class TestWriteAPI(TestCase):
             },
         ]
 
+        template = schedule.schedule_template
+        assert template is not None
         for data in TEST_DATA:
             schedule.start_date = datetime.strptime(data["schedule_start_date"], "%d.%m.%Y").date()
             schedule.starting_day_number = AbstractDay.objects.get(
                 day_number=data["schedule_starting_day_number"]
             )
-            schedule.schedule_template.aligned_by_week_day = data["schedule_starting_day_number"]
+            template.aligned_by_week_day = data["schedule_starting_day_number"]
             schedule.save()
 
             abs_event.abstract_day = AbstractDay.objects.get(
@@ -202,6 +204,6 @@ class TestWriteAPI(TestCase):
                     datetime.strptime(data["schedule_start_date"], "%d.%m.%Y").date(),
                     schedule.end_date,
                     datetime.strptime(data["expected_fill_from_date"], "%d.%m.%Y").date(),
-                    schedule.schedule_template.repetition_period,
+                    template.repetition_period,
                 ),
             )
