@@ -34,7 +34,23 @@ def test_schedule_page_renders(client):
     assert 'name="group[]"' not in content
     assert 'aria-controls="addition-filters-container"' in content
     assert 'aria-expanded="false"' in content
-    assert '<meta name="theme-color" content="#0876cf">' in content
+    assert '<meta name="color-scheme" content="light dark">' in content
+    assert (
+        '<meta name="theme-color" content="#0876cf" media="(prefers-color-scheme: light)">'
+        in content
+    )
+    assert (
+        '<meta name="theme-color" content="#164572" media="(prefers-color-scheme: dark)">'
+        in content
+    )
+    assert f'href="{static("css/schedule-dark.css")}"' in content
+    assert 'media="(prefers-color-scheme: dark)" id="dark-theme"' in content
+    assert f'<script src="{static("js/theme.js")}"></script>' in content
+    assert content.index('id="language-select"') < content.index('class="theme-toggle"')
+    assert content.index('class="theme-toggle"') < content.index('class="header-link"')
+    assert 'data-auto="Тема по системе. Включить светлую тему"' in content
+    assert 'data-light="Светлая тема. Включить тёмную тему"' in content
+    assert 'data-dark="Тёмная тема. Использовать системную тему"' in content
     assert f'<link rel="apple-touch-icon" href="{static("pwa/icon-180.png")}">' in content
     assert '<link rel="manifest" href="/manifest.ru.webmanifest">' in content
     assert 'navigator.serviceWorker.register("/sw.js")' in content
